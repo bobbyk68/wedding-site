@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krishma & Dip - Save the Date</title>
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <style>
+        /* RESET & BASICS */
+        :root {
+            --primary: #2c3e50; /* Navy Blue */
+            --accent: #d4af37;  /* Gold/Yellow */
+            --bg: #fdfbf7;      /* Off-white */
+            --font-main: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            --font-serif: 'Georgia', serif;
+        }
+        body { margin: 0; padding: 0; font-family: var(--font-main); background-color: var(--bg); color: var(--primary); text-align: center; }
+        
+        /* LAYOUT */
+        .container { max-width: 800px; margin: 0 auto; padding: 40px 20px; }
+        section { margin-bottom: 50px; border-bottom: 1px solid #eee; padding-bottom: 40px; }
+        section:last-child { border-bottom: none; }
+
+        /* TYPOGRAPHY */
+        .subtitle-top { text-transform: uppercase; letter-spacing: 2px; font-size: 0.9rem; color: #555; margin-bottom: 10px; }
+        h1 { font-family: var(--font-serif); font-size: 3rem; margin: 10px 0; color: var(--primary); }
+        h2 { font-family: var(--font-serif); font-size: 2rem; color: var(--primary); margin-bottom: 20px; }
+        h3 { font-size: 1.2rem; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); margin-top: 30px; }
+        .subtitle-bottom { font-size: 1rem; color: #666; margin-top: 10px; }
+        p { line-height: 1.6; color: #555; margin-bottom: 15px; }
+
+        .date { font-size: 1.8rem; font-weight: bold; margin: 20px 0; color: var(--accent); }
+        .location { font-size: 1.2rem; font-weight: bold; color: #333; }
+
+        /* CAROUSEL */
+        .swiper {
+            width: 100%;
+            max-width: 600px;
+            height: 400px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-top: 30px;
+        }
+        .swiper-slide {
+            background: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .swiper-slide img { display: block; width: 100%; height: 100%; object-fit: cover; }
+        .swiper-button-next, .swiper-button-prev { color: var(--accent) !important; }
+        .swiper-pagination-bullet-active { background: var(--accent) !important; }
+
+        /* MAP RESPONSIVE */
+        .map-container {
+            overflow: hidden;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            position: relative;
+            height: 0;
+            background: #eee; /* Placeholder grey */
+            border-radius: 8px;
+        }
+        .map-container iframe {
+            left: 0; top: 0; height: 100%; width: 100%; position: absolute;
+        }
+
+        /* COUNTDOWN */
+        #countdown { display: flex; justify-content: center; gap: 20px; font-family: var(--font-serif); margin-top: 20px; }
+        .time-box { background: white; padding: 15px; border: 1px solid #eee; min-width: 70px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .time-box span { display: block; font-size: 1.8rem; font-weight: bold; color: var(--primary); }
+        .time-box label { font-size: 0.7rem; text-transform: uppercase; color: #999; letter-spacing: 1px; }
+
+        /* BUTTONS */
+        .btn { display: inline-block; margin-top: 10px; padding: 12px 25px; background-color: var(--primary); color: white; text-decoration: none; border-radius: 4px; font-size: 0.9rem; transition: background 0.3s; }
+        .btn:hover { background-color: #1a252f; }
+
+        /* RESPONSIVE */
+        @media (max-width: 600px) {
+            h1 { font-size: 2.2rem; }
+            .swiper { height: 250px; }
+            #countdown { gap: 10px; }
+            .time-box { min-width: 55px; padding: 10px; }
+            .time-box span { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <section style="border-bottom: none; padding-bottom: 0;">
+            <div class="subtitle-top">Save the Date</div>
+            <h1>Krishma and Dip's Wedding</h1>
+            <div class="subtitle-bottom">We are getting married in Portugal!</div>
+            
+            <div class="date">Sunday, June 21st, 2026</div>
+            <div class="location">
+                Quinta Lago Dos Cisnes<br>
+                Braga, Portugal
+            </div>
+        </section>
+
+        <section>
+            <div class="swiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide"><img src="images/photo1.jpg" alt="Photo 1"></div>
+                    <div class="swiper-slide"><img src="images/photo2.jpg" alt="Photo 2"></div>
+                    <div class="swiper-slide"><img src="images/photo3.jpg" alt="Photo 3"></div>
+                    <div class="swiper-slide"><img src="images/photo4.jpg" alt="Photo 4"></div>
+                    <div class="swiper-slide"><img src="images/photo5.jpg" alt="Photo 5"></div>
+                    <div class="swiper-slide"><img src="images/photo6.jpg" alt="Photo 6"></div>
+                    <div class="swiper-slide"><img src="images/photo7.jpg" alt="Photo 7"></div>
+                    <div class="swiper-slide"><img src="images/photo8.jpg" alt="Photo 8"></div>
+                    <div class="swiper-slide"><img src="images/photo9.jpg" alt="Photo 9"></div>
+                    <div class="swiper-slide"><img src="images/photo10.jpg" alt="Photo 10"></div>
+                </div>
+                <div class="swiper-pagination"></div>
+                <div class="swiper-button-prev"></div>
+                <div class="swiper-button-next"></div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Travel & Stay</h2>
+            
+            <h3><span style="font-size:1.5rem;">✈️</span> Travel</h3>
+            <p>The closest airport is <strong>Porto Airport (OPO)</strong>, which is a 40-50 minute drive to Braga.</p>
+            <p>We recommend arriving on <strong>Friday</strong> and checking out on <strong>Monday</strong>.</p>
+
+            <h3><span style="font-size:1.5rem;">🏨</span> Accommodation</h3>
+            <p>We are all planning to stay at the <strong>Melia Hotel, Braga</strong>.</p>
+            <p>We have negotiated a discounted rate for our guests. Please book ASAP as availability is limited!</p>
+            
+            <a href="https://tinyurl.com/KrishmaDipweddinghotel" target="_blank" class="btn">Book Melia Hotel (Discounted)</a>
+            
+            <br><br>
+            <p style="font-size: 0.9rem; color: #888;">Feel free to arrange alternative hotels or AirBnbs if you prefer.</p>
+        </section>
+
+        <section>
+            <h2>The Venue</h2>
+            <p>Quinta Lago Dos Cisnes</p>
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3056.634698573176!2d-8.40673322396657!3d41.6083510712716!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd24ff4330922881%3A0xc3250b91e9f2981d!2sQuinta%20Lago%20dos%20Cisnes!5e0!3m2!1sen!2suk!4v1704123456789!5m2!1sen!2suk" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </section>
+
+        <section>
+            <h2>RSVP</h2>
+            <p>Further details will be shared shortly.</p>
+            
+            <hr style="width: 50px; margin: 30px auto; border: 0; border-top: 1px solid #ddd;">
+            
+            <div style="font-size: 0.9rem; margin-bottom: 15px;">Counting down...</div>
+            <div id="countdown">
+                <div class="time-box"><span id="days">0</span><label>Days</label></div>
+                <div class="time-box"><span id="hours">0</span><label>Hours</label></div>
+                <div class="time-box"><span id="minutes">0</span><label>Mins</label></div>
+            </div>
+        </section>
+        
+        <footer>
+            <p>Formal invitation to follow.</p>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        // Initialize Swiper
+        const swiper = new Swiper('.swiper', {
+            loop: true,
+            autoplay: { delay: 3000, disableOnInteraction: false },
+            effect: 'fade',
+            fadeEffect: { crossFade: true },
+            pagination: { el: '.swiper-pagination', clickable: true },
+            navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+        });
+
+        // Initialize Countdown (June 21, 2026)
+        const countDownDate = new Date("June 21, 2026 12:00:00").getTime();
+        const x = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = countDownDate - now;
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            document.getElementById("days").innerText = days;
+            document.getElementById("hours").innerText = hours;
+            document.getElementById("minutes").innerText = minutes;
+            if (distance < 0) {
+                clearInterval(x);
+                document.getElementById("countdown").innerHTML = "Today is the Day!";
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
